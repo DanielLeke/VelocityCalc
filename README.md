@@ -5,6 +5,7 @@ This is a simple program to calculate the velocity of a particle's velocity base
 The particle's motion parameters that are needed are: initial velocity (u), acceleration (a), time (t) and displacement (s).
 
 The velocity is then calculated from 3 equations of motion based on what parameters are given. They are:
+
 $$v = u+at$$
 
 $$ v^2 = u^2 + 2as$$
@@ -36,5 +37,7 @@ if(a != -3.142 && t != -3.142) { // Checks if a and t are not null
 }
 ```
 > Note again: Inital velocity (u) isn't checked as all calculations need it to not be null thus there's no need checking because it's certainly guaranteed to be non-null.
+
+> **FINAL NOTE:** The compiled file was compiled with g++ on Fedora with the flags Wall, Werror and pedantic-errors.
 
 **HAVE FUN WITH THE PROGRAM 👍**
