@@ -10,7 +10,7 @@ void vfromuas(double& v, double& u, double& a, double& s) {
 }
 
 void vfromstu(double& v, double& s, double& t, double& u) {
-	v = (2*s*t)-u;
+	v = ((2*s)/t)-u;
 }
 
 int calcfunc(double& v,double& u, double& s, double& a, double& t) {
