@@ -1,6 +1,6 @@
-# VelocityCalc
+# VelocityCalc`
 
-This is a simple program to calculate the velocity of a particle's velocity based on some of the particle's motion paramters.
+This is a simple program to calculate the velocity of a particle based on some of the particle's motion paramters.
 
 The particle's motion parameters that are needed are: initial velocity (u), acceleration (a), time (t) and displacement (s).
 
