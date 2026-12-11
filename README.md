@@ -1,4 +1,4 @@
-# VelocityCalc`
+# VelocityCalc
 
 This is a simple program to calculate the velocity of a particle based on some of the particle's motion paramters.
 
