@@ -36,7 +36,7 @@ int main() {
 	std::cout << "Initial velocity(u m/s): ";
 	double u{};
 	std::cin >> u;
-	std::cout << "Distance covered(s m): ";
+	std::cout << "Displacement (s m): ";
 	double s{};
 	std::cin >> s;
 	std::cout << "Acceleration(a m/s^2): ";
