@@ -8,7 +8,7 @@ void displayMenu()
 	std::cout << "CHOOSE THE OPTION WITH THE PARAMETERS YOU HAVE: " << '\n';
 	std::cout << "1. u (m/s), a (m/s^2), t (s)" << '\n';
 	std::cout << "2. u (m/s), a (m/s^2), s (m)" << '\n';
-	std::cout << "3. u (m/s), s (m/s^2), t (s)" << '\n';
+	std::cout << "3. u (m/s), s (m), t (s)" << '\n';
 }
 
 void firstOptionInput(double& u, double& a, double& t)
@@ -62,6 +62,10 @@ void thirdOptionInput(double& u, double& s, double& t)
 	std::cout << "t: ";
 	double tval {};
 	std::cin >> tval;
+
+	u = uval;
+	s = sval;
+	t = tval;
 }
 
 void putValues(double& u, double& a, double& s, double& t, int choice) // Decides which parameters to get input from based on the user choice
@@ -75,9 +79,6 @@ void putValues(double& u, double& a, double& s, double& t, int choice) // Decide
 	} else if (choice == 3)
 	{
 		thirdOptionInput(u, s, t);
-	}
-	else {
-		std::cout << "Please restart the program and pick an option: 1, 2 or 3" << '\n';
 	}
 }
 
@@ -120,8 +121,6 @@ double choosefunc(double u, double a, double s, double t, int choice)
 	} else if (choice == 3)
 	{
 		v = vfromust(u, s, t);
-	} else {
-		return 0;
 	}
 	
 	return v;
@@ -133,6 +132,13 @@ int main() {
 	std::cout << "Enter option: ";
 	int choice {};
 	std::cin >> choice; // Get which menu option user wants
+
+	if (choice < 1 || choice > 3)
+	{
+		std::cout << "Please restart the program and pick an option: 1, 2 or 3" << '\n';
+		return 0;
+	}
+	
 
 	double v {};
 	double u {};
