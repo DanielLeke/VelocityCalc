@@ -1,7 +1,10 @@
+#include <cmath>
 #include <iostream>
 
 void displayMenu()
 {
+	// Display menu options so that the user can pick based on the parameters they have.
+
 	std::cout << "CHOOSE THE OPTION WITH THE PARAMETERS YOU HAVE: " << '\n';
 	std::cout << "1. u (m/s), a (m/s^2), t (s)" << '\n';
 	std::cout << "2. u (m/s), a (m/s^2), s (m)" << '\n';
@@ -10,6 +13,8 @@ void displayMenu()
 
 void firstOptionInput(double& u, double& a, double& t)
 {
+	// Get user input for the parameters: u, a and t
+
 	std::cout << "u: ";
 	double uval {};
 	std::cin >> uval;
@@ -27,6 +32,8 @@ void firstOptionInput(double& u, double& a, double& t)
 
 void secondOptionInput(double& u, double& a, double& s)
 {
+	// Get user input for the parameters: u, a and s
+
 	std::cout << "u: ";
 	double uval {};
 	std::cin >> uval;
@@ -44,6 +51,8 @@ void secondOptionInput(double& u, double& a, double& s)
 
 void thirdOptionInput(double& u, double& s, double& t)
 {
+	// Get user input for the parameters: u, s and t
+
 	std::cout << "u: ";
 	double uval {};
 	std::cin >> uval;
@@ -55,7 +64,7 @@ void thirdOptionInput(double& u, double& s, double& t)
 	std::cin >> tval;
 }
 
-void putValues(double& u, double& a, double& s, double& t, int choice)
+void putValues(double& u, double& a, double& s, double& t, int choice) // Decides which parameters to get input from based on the user choice
 {
 	if (choice == 1)
 	{
@@ -67,15 +76,63 @@ void putValues(double& u, double& a, double& s, double& t, int choice)
 	{
 		thirdOptionInput(u, s, t);
 	}
+	else {
+		std::cout << "Please restart the program and pick an option: 1, 2 or 3" << '\n';
+	}
+}
+
+double vfromuat(double u, double a, double t)
+{
+	// Calculate the velocity using u, a and t
+
+	double v = u + (a * t);
+	return v;
+}
+
+double vfromuas(double u, double a, double s)
+{
+	// Calculate the velocity using u, a and s
+
+	double v = std::sqrt(((u*u) + 2*(a*s)));
+	return v;
+}
+
+double vfromust(double u, double s, double t)
+{
+	// Calculate the velocity using u, s and t
+
+	double v = ((2*s)/t) - u;
+	return v;
+}
+
+double choosefunc(double u, double a, double s, double t, int choice)
+{
+	// Choose equation for calculating based on user choice
 	
+	double v {};
+
+	if (choice == 1)
+	{
+		v = vfromuat(u, a, t);
+	} else if (choice == 2)
+	{
+		v = vfromuas(u, a, s);
+	} else if (choice == 3)
+	{
+		v = vfromust(u, s, t);
+	} else {
+		return 0;
+	}
+	
+	return v;
 }
 
 int main() {
-	std::cout << "THIS IS A VELOCITY CALCULATOR" << '\n';
-	displayMenu();
+	std::cout << "THIS IS A VELOCITY CALCULATOR" << '\n'; // First output
+	displayMenu(); // Displays menu for choosing which parameters you have
 	std::cout << "Enter option: ";
 	int choice {};
-	std::cin >> choice;
+	std::cin >> choice; // Get which menu option user wants
 
 	double v {};
 	double u {};
@@ -83,7 +140,11 @@ int main() {
 	double s {};
 	double t {};
 
-	putValues(u, a, s, t, choice);
+	putValues(u, a, s, t, choice); // Allow users to input values for the parameters needed for calculation
+
+	v = choosefunc(u, a, s, t, choice); // Calculate the velocity using the right equation
+
+	std::cout << "Velocity is: " << v << '\n';
 
 	return 0;
 }
