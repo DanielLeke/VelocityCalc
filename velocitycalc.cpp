@@ -1,3 +1,4 @@
+#include <cmath>
 #include <iostream>
 
 void displayMenu()
@@ -75,7 +76,55 @@ void putValues(double& u, double& a, double& s, double& t, int choice) // Decide
 	{
 		thirdOptionInput(u, s, t);
 	}
+	else {
+		std::cout << "Please restart the program and pick an option: 1, 2 or 3" << '\n';
+	}
+}
+
+double vfromuat(double u, double a, double t)
+{
+	// Calculate the velocity using u, a and t
+
+	double v = u + (a * t);
+	return v;
+}
+
+double vfromuas(double u, double a, double s)
+{
+	// Calculate the velocity using u, a and s
+
+	double v = std::sqrt(((u*u) + 2*(a*s)));
+	return v;
+}
+
+double vfromust(double u, double s, double t)
+{
+	// Calculate the velocity using u, s and t
+
+	double v = ((2*s)/t) - u;
+	return v;
+}
+
+double choosefunc(double u, double a, double s, double t, int choice)
+{
+	// Choose equation for calculating based on user choice
 	
+	double v {};
+
+	if (choice == 1)
+	{
+		v = vfromuat(u, a, t);
+	} else if (choice == 2)
+	{
+		v = vfromuas(u, a, s);
+	} else if (choice == 3)
+	{
+		v = vfromust(u, s, t);
+	} else {
+		return 0;
+	}
+	
+	return v;
 }
 
 int main() {
@@ -92,6 +141,10 @@ int main() {
 	double t {};
 
 	putValues(u, a, s, t, choice); // Allow users to input values for the parameters needed for calculation
+
+	v = choosefunc(u, a, s, t, choice); // Calculate the velocity using the right equation
+
+	std::cout << "Velocity is: " << v << '\n';
 
 	return 0;
 }
