@@ -10,6 +10,10 @@ void displayMenu()
 
 int main() {
 	std::cout << "THIS IS A VELOCITY CALCULATOR" << '\n';
+	displayMenu();
+	std::cout << "Enter option: ";
+	int x {};
+	std::cin >> x;
 
 	return 0;
 }
