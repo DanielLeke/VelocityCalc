@@ -148,10 +148,17 @@ int main() {
 
 	putValues(u, a, s, t, choice); // Allow users to input values for the parameters needed for calculation
 
-	if ((choice == 1 || choice == 3) && t <= 0) // Check against invalid time
+	if (t <= 0) // Check against invalid time
 	{
-		std::cout << "Please restart the program and input a valid time value" << '\n';
-		return 0;
+		if (choice == 1 && t < 0)
+		{
+			std::cout << "Please restart the program and enter a valid input for time" << '\n';
+			return 0;
+		} else if (choice == 3)
+		{
+			std::cout << "Please restart the program and enter a valid input for time" << '\n';
+			return 0;			
+		}
 	}
 
 	v = choosefunc(u, a, s, t, choice); // Calculate the velocity using the right equation
