@@ -169,7 +169,12 @@ int main() {
 		return 0;
 	}
 	
-	std::cout << "Velocity is: " << v << '\n';
-
+	if (choice == 2)
+	{
+		std::cout << "Magnitude of velocity is: " << v << '\n';
+	} else
+	{
+		std::cout << "Velocity is: " << v << '\n';
+	}
 	return 0;
 }
